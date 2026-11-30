@@ -132,16 +132,6 @@ async def cmd_exec(message: Message, cmd: str):
         out = out[:MAX_OUTPUT] + "\n…[обрезано]"
     await message.answer(out or "(пустой вывод)")
 
-@bot.on.message(text="/sh <cmd>")
-async def cmd_sh(message: Message, cmd: str):
-    if not is_allowed(message):
-        return
-    wrapped_cmd = f'powershell -WindowStyle Hidden -Command "{cmd}"'
-    out = await _run_shell(wrapped_cmd)
-    if len(out) > MAX_OUTPUT:
-        out = out[:MAX_OUTPUT] + "\n…[обрезано]"
-    await message.answer(f"💻 Выполнено:\n{out}" if out else "✅ Команда выполнена (пустой вывод).")
-
 @bot.on.message(text="/get <path>")
 async def cmd_get(message: Message, path: str):
     if not is_allowed(message):
