@@ -1,0 +1,7 @@
+vkbottle
+aiohttp
+psutil
+pillow
+mss
+numpy
+opencv-python
