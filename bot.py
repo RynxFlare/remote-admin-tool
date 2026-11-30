@@ -19,8 +19,8 @@ from vkbottle.bot import Bot, Message
 from PIL import Image
 
 VK_TOKEN = "ТВОЙ_ТОКЕН_ЗДЕСЬ"
-GROUP_ID = 123456789       # ID твоего сообщества (без минуса)
-ALLOWED_USER_ID = 123456789 # Твой личный VK ID          
+GROUP_ID =                      
+ALLOWED_USER_ID =              
 
 SHELL_TIMEOUT = 60
 MAX_OUTPUT = 3500
@@ -393,109 +393,6 @@ def _mouse_click(button: str = "left"):
     ctypes.windll.user32.mouse_event(down, 0, 0, 0, 0)
     ctypes.windll.user32.mouse_event(up, 0, 0, 0, 0)
 
-@bot.on.message(text="/record <seconds>")
-async def cmd_record(message: Message, seconds: int):
-    if not is_allowed(message):
-        return
-
-    if seconds > 30:
-        await message.answer("❌ Максимум 30 секунд, чтобы не забить память.")
-        return
-
-    await message.answer(f"🎥 Записываю экран {seconds} сек...")
-    
-    temp_video = tempfile.NamedTemporaryFile(suffix=".mp4", delete=False)
-    temp_video.close()
-
-    try:
-        import mss
-        with mss.mss() as sct:
-            monitor = sct.monitors[1] 
-            width = monitor["width"]
-            height = monitor["height"]
-            fps = 10
-            
-            fourcc = cv2.VideoWriter_fourcc(*'mp4v')
-            out = cv2.VideoWriter(temp_video.name, fourcc, fps, (width, height))
-
-            for _ in range(seconds * fps):
-                frame = np.array(sct.grab(monitor))
-                frame = cv2.cvtColor(frame, cv2.COLOR_BGRA2BGR)
-                out.write(frame)
-                await asyncio.sleep(1 / fps)
-
-            out.release()
-
-        await message.answer("📤 Отправляю видео в ВК...")
-        
-        upload_server = await bot.api.docs.get_messages_upload_server(
-            peer_id=message.peer_id, type="doc"
-        )
-        
-        file_name = "screen_record.mp4"
-        with open(temp_video.name, "rb") as f:
-            form = aiohttp.FormData()
-            form.add_field("file", f, filename=file_name)
-            async with aiohttp.ClientSession() as session:
-                async with session.post(upload_server.upload_url, data=form) as resp:
-                    upload_result = await resp.json()
-
-        if "file" not in upload_result:
-            await message.answer(f"❌ Ошибка загрузки: {upload_result}")
-            return
-
-        saved = await bot.api.docs.save(file=upload_result["file"], title=file_name)
-        doc = saved[0] if isinstance(saved, list) else saved.doc
-
-        await bot.api.messages.send(
-            peer_id=message.peer_id,
-            random_id=0,
-            attachment=f"doc{doc.owner_id}_{doc.id}",
-        )
-        
-    except Exception as e:
-        await message.answer(f"❌ Ошибка записи: {e}")
-    finally:
-        if os.path.exists(temp_video.name):
-            os.remove(temp_video.name)
-
-@bot.on.message(text="/uninstall")
-async def cmd_uninstall(message: Message):
-    if not is_allowed(message):
-        return
-
-    await message.answer("💀 Удаляю бота и все следы...")
-
-    current_exe = os.path.abspath(sys.argv[0])
-    exe_name = os.path.basename(current_exe).replace(".exe", "")
-
-    await _run_shell('schtasks /delete /tn "VK Bot" /f')
-
-    startup_dir = os.path.join(os.environ.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs\Startup")
-    if os.path.exists(startup_dir):
-        for item in os.listdir(startup_dir):
-            if item.endswith(".lnk") and exe_name.lower() in item.lower():
-                try:
-                    os.remove(os.path.join(startup_dir, item))
-                except Exception:
-                    pass
-
-    meipass_dir = getattr(sys, '_MEIPASS', None)
-
-    bat_path = os.path.join(tempfile.gettempdir(), "del_bot.bat")
-    
-    with open(bat_path, "w") as bat:
-        bat.write("@echo off\n")
-        bat.write("timeout /t 2 /nobreak >nul\n") 
-        bat.write(f'del /f /q "{current_exe}"\n') 
-        
-        if meipass_dir:
-            bat.write(f'rmdir /s /q "{meipass_dir}"\n')
-            
-        bat.write(f'del /f /q "{bat_path}"\n') 
-
-    subprocess.Popen(bat_path, shell=True, creationflags=CREATE_NO_WINDOW)
-    os._exit(0)
 
 @bot.on.message(text="/del <path>")
 async def cmd_del(message: Message, path: str):
