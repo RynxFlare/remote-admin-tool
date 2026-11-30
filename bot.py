@@ -19,8 +19,8 @@ from vkbottle.bot import Bot, Message
 from PIL import Image
 
 VK_TOKEN = "ТВОЙ_ТОКЕН_ЗДЕСЬ"
-GROUP_ID = ID ТВОЕЙ ГРУППЫ                     
-ALLOWED_USER_ID = ID ТВОЕГО ПРОФИЛЯ             
+GROUP_ID = 123456789       # ID твоего сообщества (без минуса)
+ALLOWED_USER_ID = 123456789 # Твой личный VK ID          
 
 SHELL_TIMEOUT = 60
 MAX_OUTPUT = 3500
