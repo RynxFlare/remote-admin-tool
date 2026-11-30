@@ -447,5 +447,13 @@ async def cmd_download(message: Message, url: str, path: str):
         await message.answer(f"❌ Ошибка: {e}")
 
 if __name__ == "__main__":
+    if not VK_TOKEN or VK_TOKEN == "ТВОЙ_ТОКЕН_ЗДЕСЬ":
+        print("❌ ОШИБКА: Впиши свой VK_TOKEN в начале файла!")
+        sys.exit(1)
+    
+    if not ALLOWED_USER_ID or ALLOWED_USER_ID == 123456789:
+        print("❌ ОШИБКА: Впиши свой ALLOWED_USER_ID в начале файла!")
+        sys.exit(1)
+
     print("Бот запущен. Ожидаю команды…")
     bot.run()
