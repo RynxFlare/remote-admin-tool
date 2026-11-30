@@ -98,3 +98,170 @@ python -m auto_py_to_exe
 ## Лицензия
 
 MIT — см. [LICENSE](LICENSE).
+
+## 🖥️Команды /exec
+
+**📁 Файлы и папки**
+
+```bash
+/exec dir C:\ - список файлов в корне диска C
+```
+```bash
+/exec dir C:\Users - содержимое папки C:\Users
+```
+```bash
+/exec cd - показать текущую папку (в новом процессе всегда C:\Users\Public)
+```
+```bash
+/exec mkdir C:\test - создать папку test
+```
+```bash
+/exec rmdir C:\test - удалить пустую папку
+```
+```bash
+/exec del C:\file.txt - удалить файл
+```
+```bash
+/exec copy C:\a.txt C:\b.txt - скопировать файл
+```
+```bash
+/exec move C:\a.txt C:\b.txt - переместить файл
+```
+```bash
+/exec type C:\file.txt - показать содержимое текстового файла
+```
+```bash
+/exec echo текст > C:\file.txt - записать текст в файл
+```
+```bash
+/exec tree C:\Users /F - дерево папок с файлами
+```
+**🖥️Системная информация**
+
+```bash
+/exec systeminfo - полная информация о системе
+```
+```bash
+/exec hostname - имя компьютера
+```
+```bash
+/exec whoami - под каким пользователем работает бот
+```
+```bash
+/exec ver - версия Windows
+```
+```bash
+/exec ipconfig - сетевые настройки (IP, маска, шлюз)
+```
+```bash
+/exec ipconfig /all - подробные сетевые настройки (MAC, DNS)
+```
+```bash
+/exec tasklist - список запущенных процессов
+```
+```bash
+/exec wmic cpu get name - модель процессора
+```
+```bash
+/exec wmic memorychip get capacity - объем оперативной памяти
+```
+```bash
+/exec wmic logicaldisk get size,freespace,caption - место на дисках
+```
+**⚙️Управление процессами**
+
+```bash
+/exec taskkill /IM notepad.exe /F - убить процесс notepad
+```
+```bash
+/exec taskkill /PID 1234 /F - убить процесс по PID
+```
+```bash
+/exec start notepad - запустить блокнот
+```
+```bash
+/exec start chrome - запустить Chrome
+```
+```bash
+/exec start calc - запустить калькулятор
+```
+```bash
+/exec start C:\path\to\program.exe - запустить программу по пути
+```
+**🌐Сеть**
+
+```bash
+/exec ping google.com - проверить доступность сайта
+```
+```bash
+/exec ping -n 5 8.8.8.8 - пинг 5 раз
+```
+```bash
+/exec nslookup google.com - DNS-запрос
+```
+```bash
+/exec netstat -an - все сетевые подключения 
+```
+```bash
+/exec tracert google.com - трассировка маршрута
+```
+```bash
+/exec net user - список пользователей системы
+```
+```bash
+/exec net share - сетевые ресурсы
+```
+**🔒Питание и сессии**
+
+```bash
+/exec shutdown /s /t 0 - выключить ПК
+```
+```bash
+/exec shutdown /r /t 0 - перезагрузить ПК
+```
+```bash
+/exec shutdown /a - отменить запланированное выключение
+```
+```bash
+/exec shutdown /l - выйти из системы
+```
+```bash
+/exec rundll32.exe user32.dll,LockWorkStation - заблокировать экран
+```
+```bash
+/exec logoff - выйти из учётной записи
+```
+**📦Установка программ (осторожно!)**
+
+```bash
+/exec winget install notepad++ - установить программу через winget
+```
+```bash
+/exec winget list - список установленных программ
+```
+```bash
+/exec winget upgrade --all - обновить все
+```
+```bash
+/exec choco install git - установить через Choco (если установлен)
+```
+**🔧Полезные мелочи**
+
+```bash
+/exec echo %USERNAME% - имя текущего пользователя
+```
+```bash
+/exec echo %PATH% - переменная %PATH%
+```
+```bash
+/exec set - все переменные окружения
+```
+```bash
+/exec cls - очистить экран
+```
+```bash
+/exec date /t - текущая дата
+```
+```bash
+/exec time /t - текущее время
+```
